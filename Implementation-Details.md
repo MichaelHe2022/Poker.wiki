@@ -50,9 +50,17 @@ individually sorted and then concatenated together to form the final sorted arra
 
 > > > > In our case, we have 5 cards coming in to be sorted, and the value of the cards range from 2-14, so we can create 5 buckets and distribute the values using our hashing equation (see code in Player.java). We can then sort each of these buckets using insertion sort. While insertion sort has an average runtime of 0(n^2), it works well here since we only have an input of 5 objects with values ranging from 2-14.  
 
-> **Scoring the Hand: **
+> **B. Scoring the Hand:**
 
-> > Now that we have a way to sort our cards, we can now determine the best possible hand. We start by setting our score to value of our highest card. We have 7 cards in total (2 hole cards + 5 community cards), and must create the best 5 card combination. The total number of possible hands is 7 Choose 5 = 21 different combinations. We can iterate through the 21 combinations, and for each combination, we first sort the 5 cards. We can then check 
+> > Now that we have a way to sort our cards, we can now determine the best possible hand. We start by setting our score to value of our highest card. We have 7 cards in total (2 hole cards + 5 community cards), and must create the best 5 card combination. The total number of possible hands is 7 Choose 5 = 21 different combinations. We can iterate through the 21 combinations, and for each combination, we first sort the 5 cards. We can then check if our sorted cards contain a poker combination, starting from the highest rank hand to the lowest. For more information on poker hands, go to https://en.wikipedia.org/wiki/List_of_poker_hands
+
+**4. Table Class:**
+
+The Table class represents the poker table. It is responsible for dealing the 2 hole cards to each player and dealing the 5 community cards that each player can use. It then takes the scores of each player and determines the winner.
+
+> A. Determining the Winner
+
+> > We determine the winner by looking at each of the scores from the different players. We can differentiate between players all having pairs by adding the value of the number to the pair. For example, the score for having a pair is 100 points. For example, if one player has a pair of 9's, then their score is 109. If another player has a pair of 3's, then their score is 103. This way, we can differentiate between players having the same type of combination. After all of the scores are compiled, we can see which player(s) have the highest score, and declare them the winner.
 
 
 
