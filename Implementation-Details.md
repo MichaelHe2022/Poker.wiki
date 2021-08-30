@@ -45,8 +45,7 @@ evaluating the player's hand.
 
 > > > **Bucket Sort:**
 
-> > > > Bucket sort is an algorithm that distributes each of the unsorted elements into individual groups called buckets. Each of the buckets are then 
-individually sorted and then concatenated together to form the final sorted array. To determine which bucket an element would belong in, a hashing method is typically used. For example, if we were sorting 10 numbers in the range from 1-100, a way to distribute the numbers would be to form buckets based on the 10's digit. Numbers such as 23, 27 would go into bucket 2, 33 would go to bucket 3, etc. 
+> > > > While counting sort is typically used for integer values, we cannot use counting sort here since each card has a suit string attached to its integer value. Bucket sort is an algorithm that distributes each of the unsorted elements into individual groups called buckets. Each of the buckets are then individually sorted and then concatenated together to form the final sorted array. To determine which bucket an element would belong in, a hashing method is typically used. For example, if we were sorting 10 numbers in the range from 1-100, a way to distribute the numbers would be to form buckets based on the 10's digit. Numbers such as 23, 27 would go into bucket 2, 33 would go to bucket 3, etc. 
 
 > > > > In our case, we have 5 cards coming in to be sorted, and the value of the cards range from 2-14, so we can create 5 buckets and distribute the values using our hashing equation (see code in Player.java). We can then sort each of these buckets using insertion sort. While insertion sort has an average runtime of 0(n^2), it works well here since we only have an input of 5 objects with values ranging from 2-14.  
 
